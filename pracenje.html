@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="sr-Latn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA Motors — Praćenje statusa proizvodnje</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B21B6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4C1D95',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#3B0764',
+        'tertiary': '#0F766E',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#115E59',
+        'on-tertiary-container': '#CCFBF1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFFFFF',
+        'on-background': '#12101A',
+        'surface': '#FFFFFF',
+        'surface-dim': '#E6E2F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F9F8FC',
+        'surface-container': '#F3F1F8',
+        'surface-container-high': '#EAE6F3',
+        'surface-container-highest': '#DFD9EC',
+        'on-surface': '#12101A',
+        'surface-variant': '#EDE9FE',
+        'on-surface-variant': '#524B63',
+        'outline': '#78708A',
+        'outline-variant': '#D8D2E5',
+        'inverse-surface': '#12101A',
+        'inverse-on-surface': '#F9F8FC',
+        'inverse-primary': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-mobile': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="hidden lg:flex min-h-screen flex-col bg-surface">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm">
+          <img src="slike/logo-glavni.png" alt="LA Motors" class="h-14 w-auto object-contain mix-blend-multiply shrink-0">
+        </a>
+
+        <nav aria-label="Glavna navigacija" class="flex items-center gap-gutter-xl">
+          <a href="index.html#brendovi" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Brendovi i modeli</a>
+          <a href="konfigurator.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Konfigurator</a>
+          <a href="index.html#proces" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Kako funkcioniše</a>
+          <a href="#status" class="font-body text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Moja narudžbina</a>
+        </nav>
+
+        <a href="konfigurator.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Konfiguriši novo</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="status" class="flex-1 bg-surface-container-low py-section">
+      <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- Top Order Summary Banner -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+          <div class="grid grid-cols-12 items-center">
+            <div class="col-span-4 bg-surface-container-low h-64 border-r border-outline-variant">
+              <img src="slike/bmw-serija5.jpg" alt="BMW Serija 5 540i xDrive" class="w-full h-full object-cover">
+            </div>
+
+            <div class="col-span-8 p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="px-2.5 py-1 rounded-sm bg-surface-container text-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">AA-BMW-G60-8492</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">VIN: WBA51FK090CR84921</span>
+                  </div>
+                  <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">BMW Serija 5 — 540i xDrive</h1>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Fabrika: BMW Group Plant Dingolfing · Kupac: Marko Petrović
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">precision_manufacturing</span>
+                  <span class="font-body text-label-md" data-design-text-token="label-md">U proizvodnji</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-lg pt-gutter-md border-t border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Trenutna faza</span>
+                  <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Lakiranje i montaža</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Očekivana isporuka</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">18. – 25. feb 2027.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Preostalo vrijeme</span>
+                  <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">6 sedmica</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Grid: Timeline + Advisor & Locked Spec -->
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 7 cols: 5-Stage Factory Timeline -->
+          <section class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Status fabričke proizvodnje</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Faza 3 od 5</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-lg">
+              <!-- Step 1: Completed -->
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                </div>
+                <div class="flex-1 flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">1. Fabrička alokacija potvrđena</h3>
+                    <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">12. nov 2026.</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Rezervisan proizvodni slot u fabrici BMW Dingolfing i dodijeljen interni broj porudžbine.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 2: Completed -->
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                </div>
+                <div class="flex-1 flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">2. Specifikacija i oprema zaključani</h3>
+                    <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">24. nov 2026.</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Potvrđena Individual Espresso Bronze boja, Merino Cognac koža i M Sport Pro paket bez mogućnosti daljih izmjena.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 3: Active -->
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">precision_manufacturing</span>
+                </div>
+                <div class="flex-1 bg-surface-container-low border border-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-title-md text-primary" data-design-text-token="title-md">3. U proizvodnji — Karoserija i lakiranje</h3>
+                    <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">U TOKU · SED. 49</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                    Šasija je sklopljena i dodijeljen je VIN broj. Vozilo trenutno prolazi kroz višeslojno lakiranje i ugradnju enterijera.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 4: Upcoming -->
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+                </div>
+                <div class="flex-1 flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-title-md text-on-surface-variant" data-design-text-token="title-md">4. Kontrola kvaliteta i transport</h3>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Plan: Jan 2027.</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Završna fabrička inspekcija, izdavanje COC dokumentacije i zatvoreni drumski transport ka Doboju.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 5: Upcoming -->
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+                </div>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-title-md text-on-surface-variant" data-design-text-token="title-md">5. Primopredaja u LA Motors salonu</h3>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Plan: Feb 2027.</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Detaljna priprema vozila, tehnički pregled, registracija i preuzimanje ključeva u salonu.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right 5 cols: Dedicated Advisor & Locked Spec -->
+          <div class="col-span-5 flex flex-col gap-gutter-lg">
+            <!-- Advisor Card -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Vaši dodijeljeni savjetnici</span>
+                <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Dostupan</span>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">LS</div>
+                <div class="flex flex-col">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Luka Stevanović</h3>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Glavni savjetnik · BMW fabričke narudžbine</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">+387 67 1312 1312</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">luka@lamotors.ba</span>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">AJ</div>
+                <div class="flex flex-col">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Aleksandar Jovičić</h3>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Savjetnik za finansiranje i lizing</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">+387 67 1312 1312</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">aleksandar@lamotors.ba</span>
+              </div>
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-body text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-lg">Zakaži razgovor sa savjetnikom</span>
+              </button>
+            </section>
+
+            <!-- Locked Specification Summary -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-title-lg text-on-surface pb-gutter-sm border-b border-outline-variant" data-design-text-token="title-lg">
+                Zaključana specifikacija
+              </h3>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Motor</span>
+                  <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">540i xDrive · 381 KS</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Boja</span>
+                  <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Espresso Bronze Metallic</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Felne</span>
+                  <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">20&#34; M Star-Spoke 938M</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Enterijer</span>
+                  <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Merino Koža Cognac</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Paketi</span>
+                  <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">M Sport Pro + Innovation</span>
+                </div>
+              </div>
+              <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Ugovorena cijena</span>
+                <span class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">93.350 €</span>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Shared Desktop Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-[1280px] mx-auto px-page-margin flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <img src="slike/logo-glavni.png" alt="LA Motors" class="h-12 w-auto object-contain mix-blend-multiply shrink-0 self-start">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Direktne fabričke narudžbine: BMW, Mercedes-Benz, Audi, Porsche, Range Rover, Rolls-Royce</span>
+        </div>
+        <div class="flex items-center gap-gutter-xl text-on-surface-variant">
+          <span class="font-body text-body-md" data-design-text-token="body-md">Doboj, Republika Srpska</span>
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">+387 67 1312 1312</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+<div class="flex lg:hidden min-h-screen flex-col bg-surface">
+
+    <!-- Shared Mobile Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="index.html" class="flex items-center">
+          <img src="slike/logo-glavni.png" alt="LA Motors" class="h-12 w-auto object-contain mix-blend-multiply shrink-0">
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <a href="konfigurator.html" class="h-9 inline-flex items-center px-3 rounded bg-primary text-on-primary font-body text-label-md">
+            <span data-design-text-token="label-md">Novo vozilo</span>
+          </a>
+          <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Otvori meni" class="w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface-container-low px-page-margin-mobile py-section-mobile flex flex-col gap-gutter-lg">
+
+      <!-- Order Header Card -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <img src="slike/bmw-serija5.jpg" alt="BMW Serija 5 540i xDrive" class="w-full h-44 object-cover border-b border-outline-variant">
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">AA-BMW-G60-8492</span>
+            <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md" data-design-text-token="label-md">U proizvodnji</span>
+          </div>
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">BMW 540i xDrive</h1>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">VIN: WBA51FK090CR84921</span>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Isporuka</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">18.–25. feb 2027.</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Preostalo</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">6 sedmica</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Step Vertical Timeline -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between pb-gutter-xs border-b border-outline-variant">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Status proizvodnje</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">3 / 5</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Step 1 -->
+          <div class="flex items-start gap-gutter-sm">
+            <div class="w-7 h-7 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            </div>
+            <div class="flex-1 pb-gutter-sm border-b border-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">1. Alokacija potvrđena</span>
+                <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">12. nov</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Slot rezervisan u fabrici Dingolfing.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex items-start gap-gutter-sm">
+            <div class="w-7 h-7 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            </div>
+            <div class="flex-1 pb-gutter-sm border-b border-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">2. Specifikacija zaključana</span>
+                <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">24. nov</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Potvrđena boja, koža i paketi opreme.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 (Active) -->
+          <div class="flex items-start gap-gutter-sm">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">precision_manufacturing</span>
+            </div>
+            <div class="flex-1 bg-surface-container-low border border-primary rounded p-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-lg text-primary" data-design-text-token="label-lg">3. U proizvodnji</span>
+                <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">U TOKU</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Karoserija sklopljena, u toku lakiranje i ugradnja enterijera.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="flex items-start gap-gutter-sm">
+            <div class="w-7 h-7 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_shipping</span>
+            </div>
+            <div class="flex-1 pb-gutter-sm border-b border-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">4. Kontrola i transport</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Jan 2027.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="flex items-start gap-gutter-sm">
+            <div class="w-7 h-7 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">key</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">5. Primopredaja u salonu</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Feb 2027.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Advisor Card -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Dodijeljeni savjetnici</span>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">LS</div>
+          <div>
+            <p class="font-mono text-mono-sm text-primary">Glavni savjetnik</p>
+            <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Luka Stevanović</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">+387 67 1312 1312</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">AJ</div>
+          <div>
+            <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Aleksandar Jovičić</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Savjetnik za finansiranje</p>
+          </div>
+        </div>
+        <button type="button" data-component-id="m-button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-lg">Kontaktiraj savjetnike</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Shared Mobile Footer -->
+    <footer class="bg-surface-container-low px-page-margin-mobile py-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+      <div class="flex items-center gap-gutter-sm">
+            <img src="slike/logo-mobilni.png" alt="LA Motors logo" class="w-14 h-10 object-contain mix-blend-multiply shrink-0">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">LA MOTORS</span>
+          </div>
+      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">BMW · Mercedes-Benz · Audi · Porsche · Range Rover · Rolls-Royce</span>
+    </footer>
+
+  </div>
+
+<script>
+(function(){
+  // mobile menu
+  var hdr = document.querySelector('.lg\\:hidden header');
+  var btn = hdr && hdr.querySelector('button[aria-label="Otvori meni"]');
+  if (btn) {
+    var panel = document.createElement('nav');
+    panel.className = 'hidden border-t border-outline-variant bg-surface px-page-margin-mobile py-gutter-sm flex flex-col';
+    panel.setAttribute('aria-label','Glavna navigacija');
+    var items = [['Brendovi i modeli','index.html#brendovi'],['Konfigurator','konfigurator.html'],['Kako funkcioniše','index.html#proces'],['Moja narudžbina','rezime.html'],['Praćenje statusa','pracenje.html']];
+    items.forEach(function(i){
+      var a = document.createElement('a'); a.href=i[1]; a.textContent=i[0];
+      a.className='py-3 font-body text-label-lg text-on-surface border-b border-outline-variant last:border-b-0';
+      panel.appendChild(a);
+    });
+    hdr.appendChild(panel);
+    btn.addEventListener('click', function(){ panel.classList.toggle('hidden'); });
+  }
+  // order form
+  document.querySelectorAll('form').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var conf = form.parentElement.querySelector('#order-confirmation');
+      if (!conf) {
+        conf = document.createElement('div');
+        conf.className = 'p-gutter-md rounded bg-surface-container-low border border-success flex items-start gap-gutter-sm';
+        conf.innerHTML = '<span class="material-symbols-outlined text-success" style="font-variation-settings:\'FILL\' 1;">check_circle</span><div class="flex flex-col gap-gutter-xs"><span class="font-body text-label-lg text-on-surface">Zahtjev je uspješno evidentiran</span><span class="font-body text-body-md text-on-surface-variant">Kod AA-BMW-G60-8492 je proslijeđen našem specijalisti.</span></div>';
+        form.insertAdjacentElement('afterend', conf);
+      }
+      conf.classList.remove('hidden');
+      setTimeout(function(){ location.href = 'pracenje.html'; }, 2200);
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var o; try{o=JSON.parse(localStorage.getItem('la_order')||'null')}catch(e){}
+  if(!o||!o.items||!o.items.length) return;
+  var c=o.items[0], more=o.items.length>1?' (+'+(o.items.length-1)+')':'';
+  var fab={serija5:['BMW Group Plant Dingolfing','BMW'],serija7:['BMW Group Plant Dingolfing','BMW'],x7:['BMW Group Plant Spartanburg','BMW'],a5:['Audi Neckarsulm','Audi'],etron:['Audi Neckarsulm','Audi'],'amg-gt':['Mercedes-AMG Affalterbach','Mercedes'],'911':['Porsche Zuffenhausen','Porsche'],'range-rover':['JLR Solihull','Range Rover'],cullinan:['Rolls-Royce Goodwood','Rolls-Royce']}[c.key]||['fabrika','brend'];
+  var eng=c.lines[0]?c.lines[0][1]:'';
+  var map=[['BMW Group Plant Dingolfing',fab[0]],['BMW Dingolfing',fab[0]],['BMW Serija 5 — 540i xDrive',c.model+' — '+eng+more],['BMW 540i xDrive',c.model+' '+eng],['BMW Serija 5 540i xDrive',c.model+' '+eng],['AA-BMW-G60-8492',o.code],['Marko Petrović',o.ime||'Kupac'],['BMW fabričke narudžbine',fab[1]+' fabričke narudžbine'],['BMW specijalisti',fab[1]+' specijalisti']];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
+  while(n=w.nextNode()) list.push(n);
+  list.forEach(function(t){var v=t.nodeValue,x=v;map.forEach(function(m){x=x.split(m[0]).join(m[1])});if(x!==v)t.nodeValue=x;});
+  document.querySelectorAll('img').forEach(function(i){if(/bmw-serija5\.jpg/.test(i.getAttribute('src'))){i.src=c.img;i.alt=c.model}});
+})();
+</script>
+</body></html>
