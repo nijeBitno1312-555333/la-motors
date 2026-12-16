@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="sr-Latn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA Motors — Početna i brendovi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B21B6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4C1D95',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#3B0764',
+        'tertiary': '#0F766E',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#115E59',
+        'on-tertiary-container': '#CCFBF1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFFFFF',
+        'on-background': '#12101A',
+        'surface': '#FFFFFF',
+        'surface-dim': '#E6E2F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F9F8FC',
+        'surface-container': '#F3F1F8',
+        'surface-container-high': '#EAE6F3',
+        'surface-container-highest': '#DFD9EC',
+        'on-surface': '#12101A',
+        'surface-variant': '#EDE9FE',
+        'on-surface-variant': '#524B63',
+        'outline': '#78708A',
+        'outline-variant': '#D8D2E5',
+        'inverse-surface': '#12101A',
+        'inverse-on-surface': '#F9F8FC',
+        'inverse-primary': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-mobile': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+<header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+  <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-16 lg:h-20 flex items-center justify-between gap-gutter-lg">
+    <a href="#top" class="flex items-center"><img src="slike/logo-glavni.png" alt="LA Motors" class="h-12 lg:h-14 w-auto object-contain mix-blend-multiply shrink-0"></a>
+    <nav aria-label="Glavna navigacija" class="hidden lg:flex items-center gap-gutter-xl">
+      <a href="#brendovi" class="font-body text-label-lg text-primary border-b-2 border-primary py-1">Brendovi i modeli</a>
+      <a href="#luksuz" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Luksuz</a>
+      <a href="konfigurator.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Konfigurator</a>
+      <a href="#proces" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Kako funkcioniše</a>
+      <a href="rezime.html" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Moja narudžbina</a>
+    </nav>
+    <div class="flex items-center gap-gutter-sm">
+      <a href="konfigurator.html" class="inline-flex items-center justify-center px-gutter-md lg:px-gutter-lg py-2 lg:py-3 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+        <span class="font-body text-label-md lg:text-label-lg">Konfiguriši<span class="hidden lg:inline"> vozilo</span></span>
+      </a>
+      <button type="button" id="menuBtn" aria-label="Otvori meni" class="lg:hidden w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-[20px]">menu</span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" aria-label="Mobilna navigacija" class="hidden lg:hidden border-t border-outline-variant bg-surface px-page-margin-mobile py-gutter-sm flex-col">
+    <a href="#brendovi" class="py-3 font-body text-label-lg border-b border-outline-variant">Brendovi i modeli</a>
+    <a href="#luksuz" class="py-3 font-body text-label-lg border-b border-outline-variant">Luksuz</a>
+    <a href="konfigurator.html" class="py-3 font-body text-label-lg border-b border-outline-variant">Konfigurator</a>
+    <a href="#proces" class="py-3 font-body text-label-lg border-b border-outline-variant">Kako funkcioniše</a>
+    <a href="rezime.html" class="py-3 font-body text-label-lg border-b border-outline-variant">Moja narudžbina</a>
+    <a href="pracenje.html" class="py-3 font-body text-label-lg">Praćenje statusa</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO: tekst + BMW slajder -->
+  <section class="border-b border-outline-variant bg-surface">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin py-section-mobile lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant w-fit">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">verified</span>
+          <span class="font-body text-label-md text-on-surface-variant">Direktna alokacija iz fabrike</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">Vaš automobil, konfigurisan do posljednjeg šava.</h1>
+        <p class="font-body text-body-md lg:text-body-lg text-on-surface-variant text-pretty max-w-prose">Izaberite brend, motor, boju i svaki paket opreme na jednom mjestu. Mi vašu konfiguraciju prosljeđujemo direktno u fabriku — bez kompromisa sa lagera.</p>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm sm:gap-gutter-md">
+          <a href="konfigurator.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span><span class="font-body text-label-lg">Pokreni konfigurator</span>
+          </a>
+          <a href="#brendovi" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="font-body text-label-lg">Istraži brendove</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md lg:text-mono-lg text-on-surface tabular-nums">6 brendova</span><span class="font-body text-label-md text-on-surface-variant">Ovlašćene alokacije</span></div>
+          <div class="flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md lg:text-mono-lg text-on-surface tabular-nums">8–16 sed.</span><span class="font-body text-label-md text-on-surface-variant">Prosječna isporuka</span></div>
+          <div class="flex flex-col gap-gutter-xs"><span class="font-mono text-mono-md lg:text-mono-lg text-on-surface tabular-nums">100%</span><span class="font-body text-label-md text-on-surface-variant">Po želji kupca</span></div>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <div id="heroBox" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELI -->
+  <section id="brendovi" class="bg-surface-container-low border-b border-outline-variant py-section-mobile lg:py-section scroll-mt-20">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Izaberite brend i model za konfiguraciju</h2>
+          <p class="font-body text-body-md lg:text-body-lg text-on-surface-variant">Njemački premijum i luksuzni modeli sa direktnim fabričkim naručivanjem.</p>
+        </div>
+        <div id="tabs" class="flex items-center gap-gutter-sm overflow-x-auto pb-1 lg:flex-wrap" role="tablist" aria-label="Filter brendova"></div>
+      </div>
+      <div id="grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+    </div>
+  </section>
+
+  <!-- LUKSUZ -->
+  <section id="luksuz" class="bg-inverse-surface text-inverse-on-surface py-section-mobile lg:py-section scroll-mt-20">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-inverse-primary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">diamond</span>LUKSUZ · IZDVOJENO</span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg">Najviši nivo — Rolls-Royce, BMW Serija 7 i Range Rover</h2>
+        <p class="font-body text-body-md lg:text-body-lg text-inverse-primary/80">Flagship modeli sa Bespoke i individualnim programima, naručeni direktno iz fabrike.</p>
+      </div>
+      <div id="luxGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-surface py-section-mobile lg:py-section border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-12 h-12 shrink-0 rounded bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[24px]" aria-hidden="true">precision_manufacturing</span></div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-headline-md text-on-surface">Tražite specifičan model ili Individual boju?</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-2xl">Naš tim direktno komunicira sa fabrikama u Minhenu, Štutgartu, Ingolštatu, Solihalu i Gudvudu za specijalne alokacije i retke specifikacije.</p>
+          </div>
+        </div>
+        <a href="rezime.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-container font-body text-label-lg whitespace-nowrap transition-colors duration-state-change">Zatražite posebnu alokaciju<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCES -->
+  <section id="proces" class="bg-surface py-section-mobile lg:py-section scroll-mt-20">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Od vaše konfiguracije do fabričke trake</h2>
+        <p class="font-body text-body-md lg:text-body-lg text-on-surface-variant">Transparentan proces u tri koraka, bez skrivenih posrednika i bez kompromisa sa vozilima na lageru.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">tune</span><span class="font-mono text-mono-sm text-on-surface-variant">KORAK 1</span></div>
+          <h3 class="font-headline text-title-lg text-on-surface">Detaljna konfiguracija</h3>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">Birate motor, pogon, boju karoserije, felne, kožu enterijera i sve bezbjednosne ili komforne pakete uz jasnu cijenu svake stavke.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">fact_check</span><span class="font-mono text-mono-sm text-on-surface-variant">KORAK 2</span></div>
+          <h3 class="font-headline text-title-lg text-on-surface">Direktna fabrička potvrda</h3>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">Šaljemo vašu specifikaciju direktno brendu i rezervišemo proizvodni slot sa tačnim sedmičnim datumom sklapanja.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">local_shipping</span><span class="font-mono text-mono-sm text-on-surface-variant">KORAK 3</span></div>
+          <h3 class="font-headline text-title-lg text-on-surface">Isporuka u salonu</h3>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">Vozilo stiže sa fabričkom garancijom proizvođača, kompletno pripremljeno za primopredaju i registraciju u našem salonu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-surface-container-low border-t border-outline-variant py-gutter-xl">
+  <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs">
+      <img src="slike/logo-glavni.png" alt="LA Motors" class="h-12 w-auto object-contain mix-blend-multiply shrink-0 self-start">
+      <span class="font-body text-body-md text-on-surface-variant">Direktne fabričke narudžbine: BMW, Mercedes-Benz, Audi, Porsche, Range Rover, Rolls-Royce</span>
+    </div>
+    <div class="flex flex-col md:flex-row md:items-center gap-gutter-sm md:gap-gutter-xl text-on-surface-variant">
+      <span class="font-body text-body-md">Doboj, Republika Srpska</span>
+      <span class="font-mono text-mono-sm">+387 67 1312 1312</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Jedan izvor podataka za hero, kartice i luksuz. Cijene = najjeftinija verzija iz modeli.js */
+const CARS=[
+ {id:'serija5',brand:'BMW',type:'Sedan',name:'Serija 5',img:'slike/bmw-serija5.jpg',days:'10–12 sed.',price:66900,
+  spec:'5 motorizacija · 197–727 KS · od 520d do M5',eq:['M Sport Pro','Bowers & Wilkins','Iconic Glow maska']},
+ {id:'serija7',brand:'BMW',type:'Limuzina',name:'Serija 7',img:'slike/bmw-serija7.jpg',days:'12–14 sed.',price:118000,lux:1,
+  spec:'4 motorizacije · 299–659 KS · uključujući električni i7 M70',eq:['Theatre Screen 31"','Executive Lounge','Bowers & Wilkins Diamond']},
+ {id:'x7',brand:'BMW',type:'SUV',name:'X7',img:'slike/bmw-x7.jpg',days:'10–12 sed.',price:112000,
+  spec:'3 motorizacije · 352–530 KS · xDrive40i, xDrive40d i M60i',eq:['Treći red sjedišta','Sky Lounge krov','Zračni ovjes M Professional']},
+ {id:'a5',brand:'Audi',type:'Sedan',name:'A5 / S5 / RS5',img:'slike/audi-a5.jpg',days:'8–10 sed.',price:56000,
+  spec:'4 motorizacije · 204–639 KS · quattro pogon',eq:['Matrix LED','Bang & Olufsen 3D','Sportski diferencijal']},
+ {id:'etron',brand:'Audi',type:'Gran Turismo',name:'e-tron GT',img:'slike/audi-rs-etron-gt.jpg',days:'8–10 sed.',price:126000,
+  spec:'3 verzije · 680–925 KS · električni quattro',eq:['Keramičke kočnice','Aktivni ovjes','Matrix LED laser']},
+ {id:'amg-gt',brand:'Mercedes-Benz',type:'Coupé',name:'AMG GT',img:'slike/mercedes-amg-gt.jpg',days:'12–14 sed.',price:118000,
+  spec:'4 verzije · 421–816 KS · MANUFAKTUR boje i karbon paketi',eq:['AMG Aerodynamic paket','Burmester High-End','Keramičke kočnice']},
+ {id:'911',brand:'Porsche',type:'Sportski',name:'911',img:'slike/porsche-911.jpg',days:'14–16 sed.',price:132000,
+  spec:'4 verzije · 394–711 KS · od Carrere do Turbo S i GT3',eq:['Sport Chrono','PASM sportski ovjes','Podizanje prednje osovine']},
+ {id:'cullinan',brand:'Rolls-Royce',type:'SUV',name:'Cullinan',img:'slike/rolls-royce-cullinan.jpg',days:'16–20 sed.',price:390000,lux:1,
+  spec:'2 verzije · 571–600 KS · V12 i Bespoke program',eq:['Starlight Headliner','Viewing Suite sjedišta','Bespoke Audio']},
+ {id:'range-rover',brand:'Range Rover',type:'SUV',name:'Range Rover',img:'slike/range-rover.jpg',days:'10–12 sed.',price:128000,lux:1,
+  spec:'4 motorizacije · 350–615 KS · do SV Bespoke izvedbe',eq:['Executive Class zadnja sjedišta','Meridian Signature','Terrain Response 2']}
+];
+const BRANDS=['BMW','Mercedes-Benz','Audi','Porsche','Range Rover','Rolls-Royce'];
+const $=id=>document.getElementById(id), eur=n=>n.toLocaleString('de-DE')+' €';
+const lbl=c=>(c.brand+' · '+c.type).toUpperCase();
+
+/* Ako slika ne postoji, prikaži lijep placeholder sa tačnim imenom fajla */
+function imgFail(i){
+  const d=document.createElement('div');
+  d.className=i.className.replace('object-cover','')+' flex flex-col items-center justify-center gap-1 bg-gradient-to-br from-surface-container to-surface-container-high text-on-surface-variant text-center px-4';
+  d.innerHTML='<span class="material-symbols-outlined text-[32px]">directions_car</span><span class="font-body text-label-lg">'+i.alt+'</span><span class="font-mono text-label-sm opacity-70">Dodajte sliku: '+i.getAttribute('src')+'</span>';
+  i.replaceWith(d);
+}
+const img=(c,cls,lazy=true)=>`<img src="${c.img}" alt="${c.brand} ${c.name}" class="${cls}" ${lazy?'loading="lazy"':''} onerror="imgFail(this)">`;
+
+function card(c,dark){
+  const t=dark
+   ?{box:'bg-white/5 border-white/10',img:'h-60 border-white/10',m1:'text-inverse-primary',m2:'text-inverse-on-surface/70',h:'text-inverse-on-surface',p:'text-inverse-on-surface/75',lab:'text-inverse-on-surface/60',chip:'border-white/20 text-inverse-on-surface',foot:'border-white/10',price:'text-inverse-primary',btn:'bg-inverse-primary text-on-primary-container hover:bg-white'}
+   :{box:'bg-surface-container-lowest border-outline-variant',img:'h-52 border-outline-variant',m1:'text-secondary',m2:'text-on-surface-variant',h:'text-on-surface',p:'text-on-surface-variant',lab:'text-outline',chip:'border-outline-variant text-on-surface-variant bg-surface-container-low',foot:'border-outline-variant',price:'text-primary',btn:'bg-primary text-on-primary hover:bg-primary-container'};
+  return `<article data-brand="${c.brand}" class="model-card ${t.box} border rounded-md overflow-hidden flex flex-col h-full">
+    <div class="${t.img} border-b overflow-hidden shrink-0">${img(c,'w-full h-full object-cover')}</div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+      <div class="flex items-center justify-between gap-2"><span class="font-mono text-mono-sm ${t.m1}">${lbl(c)}</span><span class="font-mono text-mono-sm ${t.m2} whitespace-nowrap">${c.days}</span></div>
+      <h3 class="font-headline text-title-lg ${t.h}">${c.name}</h3>
+      <p class="font-body text-body-md ${t.p}">${c.spec}</p>
+      <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+        <span class="font-mono text-label-sm ${t.lab}">KARAKTERISTIČNA OPREMA</span>
+        <ul class="flex flex-wrap gap-1.5">${c.eq.map(e=>`<li class="px-2 py-1 rounded-sm border ${t.chip} font-body text-label-md">${e}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <footer class="px-gutter-lg py-gutter-md border-t ${t.foot} flex items-center justify-between gap-2">
+      <span class="font-mono text-mono-md ${t.price} tabular-nums">od ${eur(c.price)}</span>
+      <a href="konfigurator.html?m=${c.id}" class="px-gutter-md py-2 rounded ${t.btn} font-body text-label-lg transition-colors duration-state-change">Konfiguriši</a>
+    </footer>
+  </article>`;
+}
+$('grid').innerHTML=CARS.filter(c=>!c.lux).map(c=>card(c,false)).join('');
+$('luxGrid').innerHTML=['cullinan','serija7','range-rover'].map(id=>card(CARS.find(c=>c.id===id),true)).join('');
+
+/* Filter brendova (djeluje i na luksuz sekciju) */
+$('tabs').innerHTML=['Svi brendovi',...BRANDS].map((b,i)=>`<button type="button" data-f="${i?b:'all'}" aria-selected="${i==0}" class="brand-tab px-gutter-md py-2 rounded font-body text-label-lg whitespace-nowrap transition-colors duration-state-change"><span>${b}</span></button>`).join('');
+function filter(f){
+  document.querySelectorAll('.brand-tab').forEach(t=>{
+    const on=t.dataset.f===f; t.setAttribute('aria-selected',on);
+    t.className='brand-tab px-gutter-md py-2 rounded font-body text-label-lg whitespace-nowrap transition-colors duration-state-change '+(on?'bg-primary text-on-primary':'bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary');
+  });
+  document.querySelectorAll('.model-card').forEach(c=>c.style.display=(f==='all'||c.dataset.brand===f)?'flex':'none');
+  $('grid').style.display=[...$('grid').children].some(c=>c.style.display!=='none')?'':'none';
+  $('luksuz').style.display=[...$('luxGrid').children].some(c=>c.style.display!=='none')?'':'none';
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.brand-tab'); if(b) filter(b.dataset.f)});
+filter('all');
+
+/* Hero: listanje BMW automobila */
+const BMW=CARS.filter(c=>c.brand==='BMW'); let hi=0;
+function hero(){
+  const c=BMW[hi];
+  $('heroBox').innerHTML=`
+   <div class="relative">
+     ${img(c,'w-full h-60 sm:h-80 lg:h-[400px] object-cover',false)}
+     <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-surface/90 font-mono text-mono-sm text-on-surface">BMW · ${hi+1}/${BMW.length}</span>
+     <button type="button" onclick="heroGo(-1)" aria-label="Prethodni BMW" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface/90 border border-outline-variant flex items-center justify-center hover:bg-surface"><span class="material-symbols-outlined text-[22px]">chevron_left</span></button>
+     <button type="button" onclick="heroGo(1)" aria-label="Sljedeći BMW" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface/90 border border-outline-variant flex items-center justify-center hover:bg-surface"><span class="material-symbols-outlined text-[22px]">chevron_right</span></button>
+   </div>
+   <div class="px-gutter-md lg:px-gutter-lg py-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+     <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+       <div class="flex items-center gap-gutter-md"><span class="px-2.5 py-1 rounded-sm bg-surface-container font-mono text-mono-sm">BMW</span><span class="font-headline text-title-md">${c.name} · ${c.type}</span></div>
+       <div class="flex items-center gap-gutter-sm"><span class="font-mono text-mono-md text-primary tabular-nums">od ${eur(c.price)}</span><span class="font-body text-label-md text-on-surface-variant">· Isporuka ${c.days}</span></div>
+     </div>
+     <ul class="flex flex-wrap gap-1.5">${c.eq.map(e=>`<li class="px-2 py-1 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface-variant font-body text-label-md">${e}</li>`).join('')}</ul>
+     <div class="flex items-center justify-between">
+       <div class="flex gap-2">${BMW.map((_,i)=>`<button type="button" onclick="heroSet(${i})" aria-label="${BMW[i].name}" class="h-2 rounded-full transition-all ${i===hi?'w-6 bg-primary':'w-2 bg-outline-variant'}"></button>`).join('')}</div>
+       <a href="konfigurator.html?m=${c.id}" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-container font-body text-label-lg transition-colors duration-state-change">Konfiguriši</a>
+     </div>
+   </div>`;
+}
+function heroSet(i){hi=i;hero()}
+function heroGo(d){hi=(hi+d+BMW.length)%BMW.length;hero()}
+hero();
+
+/* Mobilni meni */
+$('menuBtn').addEventListener('click',()=>{const n=$('mobileNav');n.classList.toggle('hidden');n.classList.toggle('flex')});
+</script>
+</body></html>

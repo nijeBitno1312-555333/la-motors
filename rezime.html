@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="sr-Latn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA Motors — Rezime i fabrička narudžbina</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B21B6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4C1D95',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#3B0764',
+        'tertiary': '#0F766E',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#115E59',
+        'on-tertiary-container': '#CCFBF1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFFFFF',
+        'on-background': '#12101A',
+        'surface': '#FFFFFF',
+        'surface-dim': '#E6E2F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F9F8FC',
+        'surface-container': '#F3F1F8',
+        'surface-container-high': '#EAE6F3',
+        'surface-container-highest': '#DFD9EC',
+        'on-surface': '#12101A',
+        'surface-variant': '#EDE9FE',
+        'on-surface-variant': '#524B63',
+        'outline': '#78708A',
+        'outline-variant': '#D8D2E5',
+        'inverse-surface': '#12101A',
+        'inverse-on-surface': '#F9F8FC',
+        'inverse-primary': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-mobile': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+  <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin min-h-16 py-2 flex flex-wrap items-center justify-between gap-gutter-md">
+    <a href="index.html"><img src="slike/logo-glavni.png" alt="LA Motors" class="h-12 lg:h-14 w-auto object-contain mix-blend-multiply"></a>
+    <nav aria-label="Glavna navigacija" class="flex flex-wrap items-center gap-gutter-lg text-label-lg">
+      <a href="index.html#brendovi" class="text-on-surface-variant hover:text-on-surface">Brendovi i modeli</a>
+      <a href="konfigurator.html" class="text-on-surface-variant hover:text-on-surface">Konfigurator</a>
+      <a href="rezime.html" class="text-primary border-b-2 border-primary py-1">Moja narudžbina</a>
+      <a href="pracenje.html" class="text-on-surface-variant hover:text-on-surface">Praćenje statusa</a>
+    </nav>
+  </div>
+</header>
+
+<main class="bg-surface-container-low min-h-[70vh] py-section-mobile lg:py-section">
+  <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+    <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
+      <span id="kod" class="font-mono text-mono-sm text-secondary"></span>
+      <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg">Moja narudžbina</h1>
+      <p class="text-body-lg text-on-surface-variant">Ovdje su sva vozila koja ste konfigurisali i dodali. Provjerite opremu prije slanja upita fabrici.</p>
+    </div>
+
+    <div id="prazno" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+      <span class="material-symbols-outlined text-[40px] text-outline" aria-hidden="true">shopping_cart</span>
+      <p class="font-headline text-title-lg">Narudžbina je prazna</p>
+      <p class="text-on-surface-variant">Izaberite vozilo, podesite opremu i kliknite „Dodaj u narudžbu“.</p>
+      <a href="konfigurator.html" class="inline-flex px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-container text-label-lg">Otvori konfigurator</a>
+    </div>
+
+    <div id="sadrzaj" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <div id="lista" class="flex flex-col gap-gutter-lg"></div>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg">
+          <span class="font-headline text-title-lg">Ukupno (<span id="brVozila"></span>)</span>
+          <span id="ukupno" class="font-mono text-mono-lg text-primary tabular-nums"></span>
+        </div>
+        <a href="konfigurator.html" class="self-start inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>Dodaj još jedno vozilo</a>
+      </div>
+
+      <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md">Pošaljite upit za naručivanje</h2>
+          <p class="text-body-md text-on-surface-variant">Naši savjetnici Luka Stevanović i Aleksandar Jovičić provjeravaju fabrički slot u roku od 24h i pripremaju zvaničnu ponudu bez obaveze.</p>
+        </div>
+        <form id="order-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs"><span class="text-label-md">Ime i prezime</span>
+            <input name="ime" type="text" required placeholder="Marko Petrović" class="w-full px-gutter-md py-3 rounded bg-surface-container-lowest border border-outline-variant placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary text-body-md"></label>
+          <label class="flex flex-col gap-gutter-xs"><span class="text-label-md">Email adresa</span>
+            <input name="email" type="email" required placeholder="marko@kompanija.ba" inputmode="email" class="w-full px-gutter-md py-3 rounded bg-surface-container-lowest border border-outline-variant placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary text-body-md"></label>
+          <label class="flex flex-col gap-gutter-xs"><span class="text-label-md">Broj telefona</span>
+            <input name="tel" type="tel" required placeholder="+387 65 123 456" inputmode="tel" class="w-full px-gutter-md py-3 rounded bg-surface-container-lowest border border-outline-variant placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary text-body-md"></label>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="text-label-md">Način finansiranja</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex items-center gap-gutter-sm p-3 rounded border border-outline-variant cursor-pointer"><input type="radio" name="financing" value="Gotovina / Virman" checked class="text-primary focus:ring-primary"><span class="text-label-md">Gotovina / Virman</span></label>
+              <label class="flex items-center gap-gutter-sm p-3 rounded border border-outline-variant cursor-pointer"><input type="radio" name="financing" value="Operativni lizing" class="text-primary focus:ring-primary"><span class="text-label-md">Operativni lizing</span></label>
+            </div>
+          </div>
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary hover:bg-primary-container text-label-lg">Pošalji upit fabrici<span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span></button>
+        </form>
+        <div id="potvrda" hidden class="p-gutter-md rounded bg-surface-container-low border border-success flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-success" style="font-variation-settings:'FILL' 1;">check_circle</span>
+          <div><p class="text-label-lg">Zahtjev je uspješno evidentiran</p><p id="potvrdaTekst" class="text-body-md text-on-surface-variant"></p></div>
+        </div>
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">verified_user</span>
+          <span class="text-label-md">Zvanična fabrička garancija i ugovorena cijena bez naknadnih korekcija.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="bg-surface-container-low border-t border-outline-variant py-gutter-xl">
+  <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-wrap items-center justify-between gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs">
+      <img src="slike/logo-glavni.png" alt="LA Motors" class="h-12 w-auto object-contain mix-blend-multiply self-start">
+      <span class="text-body-md text-on-surface-variant">Direktne fabričke narudžbine: BMW, Mercedes-Benz, Audi, Porsche, Range Rover</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-gutter-xl text-on-surface-variant"><span>Doboj, Republika Srpska</span><span class="font-mono text-mono-sm">+387 67 1312 1312</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id), eur=n=>n.toLocaleString('de-DE')+' €';
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const get=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  let cart=get('la_cart',[]);
+  const kod=()=>'LA-'+(cart.map(c=>c.key.toUpperCase().slice(0,3)).join('-')||'XXX')+'-'+String(cart.reduce((a,c)=>a+c.total,0)).slice(-4);
+
+  function render(){
+    $('prazno').hidden=cart.length>0; $('sadrzaj').hidden=!cart.length;
+    $('kod').textContent=cart.length?'KOD KONFIGURACIJE: '+kod():'';
+    $('lista').innerHTML=cart.map(c=>`
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-stretch">
+          <img src="${esc(c.img)}" alt="${esc(c.model)}" class="sm:col-span-5 w-full h-44 sm:h-full object-cover bg-surface-container-low">
+          <div class="sm:col-span-7 p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary">DIREKTNA NARUDŽBINA</span>
+            <h2 class="font-headline text-headline-md">${esc(c.model)}</h2>
+            <p class="text-body-md text-on-surface-variant">${esc(c.lines[0]?c.lines[0][1]:'')}</p>
+            <span class="font-mono text-mono-lg text-primary">${eur(c.total)}</span>
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
+              <a href="konfigurator.html?m=${esc(c.key)}&edit=${c.id}" class="px-gutter-md py-2 rounded border border-outline-variant hover:bg-surface-container-low text-label-md">Izmijeni</a>
+              <button type="button" data-del="${c.id}" class="px-gutter-md py-2 rounded border border-outline-variant text-error hover:bg-error-container text-label-md">Ukloni</button>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          ${c.lines.map(l=>`<div class="flex items-start justify-between gap-gutter-md"><div><p class="text-label-md text-on-surface-variant">${esc(l[0])}</p><p class="text-body-md text-on-surface">${esc(l[1])}</p></div><span class="font-mono text-mono-sm tabular-nums shrink-0">${l[0]==='Motor / verzija'?eur(l[2]):(l[2]?'+ '+eur(l[2]):'serijski')}</span></div>`).join('')}
+        </div>
+      </article>`).join('');
+    $('brVozila').textContent=cart.length+(cart.length==1?' vozilo':' vozila');
+    $('ukupno').textContent=eur(cart.reduce((a,c)=>a+c.total,0));
+    document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cart=cart.filter(c=>String(c.id)!==b.dataset.del);set('la_cart',cart);render();});
+  }
+
+  $('order-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!cart.length) return;
+    const f=new FormData(e.target), code=kod();
+    set('la_order',{code,ime:f.get('ime'),email:f.get('email'),tel:f.get('tel'),finansiranje:f.get('financing'),items:cart,time:Date.now()});
+    $('potvrdaTekst').textContent='Kod '+code+' je proslijeđen našem savjetniku.';
+    $('potvrda').hidden=false;
+    setTimeout(()=>{location.href='pracenje.html'},2200);
+  });
+  render();
+})();
+</script>
+</body></html>
